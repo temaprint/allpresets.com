@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://allpresets.com/sitemap-index.xml
+
+# Optimize crawl budget
+Crawl-delay: 1
+
+# Block unnecessary pages
+Disallow: /api/
+Disallow: /*.json$
+Disallow: /*?*
+
+# Allow specific file types
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.png$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.gif$
+Allow: /*.svg$
+Allow: /*.webp$

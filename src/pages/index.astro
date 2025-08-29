@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import PresetGrid from '../components/PresetGrid.astro';
+import Footer from '../components/Footer.astro';
+import StructuredData from '../components/StructuredData.astro';
+---
+
+<Layout 
+  title="AllPresets" 
+  description="Download free Lightroom presets for every photography style. Transform your photos with professional presets for portraits, landscapes, and more."
+>
+  <StructuredData 
+    type="website"
+    title="AllPresets - Free Lightroom Presets"
+    description="Download free Lightroom presets for every photography style. Transform your photos with professional presets for portraits, landscapes, and more."
+    image="https://allpresets.com/og-default.jpg"
+  />
+  
+  <Header />
+  <Hero />
+  <main id="presets">
+    <PresetGrid />
+  </main>
+  <Footer />
+</Layout>

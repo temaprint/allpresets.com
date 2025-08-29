@@ -1,0 +1,91 @@
+---
+import SearchBar from './SearchBar.astro';
+---
+
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <a href="/" class="logo">
+        <span class="logo-text">AllPresets.com</span>
+        <span class="logo-tagline">Free Lightroom Presets</span>
+      </a>
+      
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/categories" class="nav-link">Categories</a>
+        <a href="/about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    background: white;
+    border-bottom: 1px solid var(--color-gray-200);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+  }
+
+  .logo {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--color-gray-900);
+  }
+
+  .logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1;
+  }
+
+  .logo-tagline {
+    font-size: 0.75rem;
+    color: var(--color-gray-500);
+    line-height: 1;
+    margin-top: 0.125rem;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav-link {
+    font-weight: 500;
+    color: var(--color-gray-700);
+    transition: color 0.2s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 768px) {
+    .header-content {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .nav {
+      gap: 1rem;
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+    }
+  }
+</style>
+</header>

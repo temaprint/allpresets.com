@@ -1,0 +1,121 @@
+<div class="search-container">
+  <div class="search-wrapper">
+    <input
+      type="text"
+      id="search"
+      placeholder="Search presets..."
+      class="search-input"
+    />
+    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.35-4.35"></path>
+    </svg>
+  </div>
+  
+  <select id="category-filter" class="category-select">
+    <option value="">All Categories</option>
+    <option value="Action">Action</option>
+    <option value="Art">Art</option>
+    <option value="Autumn">Autumn</option>
+    <option value="Baby">Baby</option>
+    <option value="Black & White">Black & White</option>
+    <option value="Christmas">Christmas</option>
+    <option value="Collection">Collection</option>
+    <option value="Dark">Dark</option>
+    <option value="Fashion">Fashion</option>
+    <option value="Mobile">Mobile</option>
+    <option value="Hipster">Hipster</option>
+    <option value="Light">Light</option>
+    <option value="Movie">Movie</option>
+    <option value="New Year">New Year</option>
+    <option value="PopArt">PopArt</option>
+    <option value="Portrait">Portrait</option>
+    <option value="Bloggers">Bloggers</option>
+    <option value="Food">Food</option>
+    <option value="Girls">Girls</option>
+    <option value="Men">Men</option>
+    <option value="Nature">Nature</option>
+    <option value="Romantic">Romantic</option>
+    <option value="Sport">Sport</option>
+    <option value="Tips">Tips</option>
+    <option value="Toning">Toning</option>
+    <option value="Traveler">Traveler</option>
+    <option value="Urban">Urban</option>
+    <option value="Vintage">Vintage</option>
+    <option value="Wedding">Wedding</option>
+    <option value="Winter">Winter</option>
+  </select>
+</div>
+
+<style>
+  .search-container {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin: 1rem 0;
+  }
+
+  .search-wrapper {
+    position: relative;
+    flex: 1;
+    max-width: 400px;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border: 1px solid var(--color-gray-300);
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    background: white;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-gray-400);
+    pointer-events: none;
+  }
+
+  .category-select {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-gray-300);
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    background: white;
+    color: var(--color-gray-700);
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+    min-width: 140px;
+  }
+
+  .category-select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+
+  @media (max-width: 768px) {
+    .search-container {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .search-wrapper {
+      max-width: none;
+    }
+
+    .category-select {
+      width: 100%;
+    }
+  }
+</style>

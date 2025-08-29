@@ -1,0 +1,68 @@
+---
+interface Props {
+  type?: 'website' | 'article' | 'product';
+  title: string;
+  description: string;
+  image?: string;
+  url?: string;
+  datePublished?: string;
+  dateModified?: string;
+  author?: string;
+}
+
+const {
+  type = 'website',
+  title,
+  description,
+  image,
+  url = Astro.url.href,
+  datePublished,
+  dateModified,
+  author = 'AllPresets'
+} = Astro.props;
+
+let structuredData: any = {
+  "@context": "https://schema.org",
+  "@type": type === 'website' ? 'WebSite' : type === 'article' ? 'Article' : 'Product',
+  "name": title,
+  "description": description,
+  "url": url,
+  "publisher": {
+    "@type": "Organization",
+    "name": "AllPresets",
+    "url": "https://allpresets.com"
+  }
+};
+
+if (image) {
+  structuredData.image = image;
+}
+
+if (type === 'article' && datePublished) {
+  structuredData.datePublished = datePublished;
+  structuredData.dateModified = dateModified || datePublished;
+  structuredData.author = {
+    "@type": "Organization",
+    "name": author
+  };
+}
+
+if (type === 'product') {
+  structuredData.offers = {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+      "@type": "Organization",
+      "name": "AllPresets"
+    }
+  };
+  structuredData.brand = {
+    "@type": "Brand",
+    "name": "AllPresets"
+  };
+}
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

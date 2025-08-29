@@ -1,0 +1,272 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StructuredData from '../components/StructuredData.astro';
+
+export async function getStaticPaths() {
+  const presets = await getCollection('presets');
+  return presets.map((preset) => ({
+    params: { slug: preset.data.url.slice(1) }, // Remove leading slash
+    props: { preset },
+  }));
+}
+
+const { preset } = Astro.props;
+const { Content } = await preset.render();
+---
+
+<Layout 
+  title={preset.data.title}
+  description={preset.data.description}
+  canonical={`${Astro.site}${preset.data.url}`}
+  image={preset.data.image}
+  type="article"
+>
+  <StructuredData 
+    type="product"
+    title={preset.data.title}
+    description={preset.data.description}
+    image={preset.data.image}
+    url={`${Astro.site}${preset.data.url}`}
+    datePublished={preset.data.publishedAt?.toISOString()}
+    dateModified={preset.data.publishedAt?.toISOString()}
+  />
+  
+  <Header />
+  
+  <main class="preset-detail">
+    <div class="container">
+      <article class="preset-article">
+        <div class="preset-header">
+          <div class="preset-image">
+            <img 
+              src={preset.data.image} 
+              alt={preset.data.title}
+              width="500"
+              height="333"
+              loading="eager"
+            />
+          </div>
+          
+          <div class="preset-info">
+            <div class="preset-meta">
+              {preset.data.category && (
+                <span class="badge badge-primary">{preset.data.category}</span>
+              )}
+              <span class="badge badge-success">Free</span>
+            </div>
+            
+            <h1 class="preset-title">{preset.data.title}</h1>
+            <p class="preset-description">{preset.data.description}</p>
+            
+            <div class="download-section">
+              <a 
+                href={preset.data.download_link} 
+                class="btn btn-accent btn-large download-btn"
+                download
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7,10 12,15 17,10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Download Free Preset
+              </a>
+              
+              <div class="license-info">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="16" x2="12" y2="12"/>
+                  <line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+                Free for personal use
+              </div>
+            </div>
+
+            {preset.data.compatibility && (
+              <div class="compatibility">
+                <h3>Compatible with:</h3>
+                <div class="compatibility-badges">
+                  {preset.data.compatibility.map(app => (
+                    <span class="badge badge-primary">{app}</span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+        
+        <div class="preset-content">
+          <Content />
+        </div>
+      </article>
+    </div>
+  </main>
+  
+  <Footer />
+</Layout>
+
+<style>
+  .preset-detail {
+    padding: 2rem 0 4rem;
+  }
+
+  .preset-article {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .preset-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-bottom: 3rem;
+  }
+
+  .preset-image {
+    position: relative;
+  }
+
+  .preset-image img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .preset-info {
+    padding: 1rem 0;
+  }
+
+  .preset-meta {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .preset-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--color-gray-900);
+  }
+
+  .preset-description {
+    font-size: 1.125rem;
+    color: var(--color-gray-600);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  .download-section {
+    margin-bottom: 2rem;
+  }
+
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .license-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-gray-500);
+  }
+
+  .compatibility h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--color-gray-700);
+  }
+
+  .compatibility-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .preset-content {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+  }
+
+  .preset-content :global(h1) {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .preset-content :global(h2) {
+    font-size: 1.5rem;
+    margin: 2rem 0 1rem;
+    color: var(--color-gray-800);
+  }
+
+  .preset-content :global(ul) {
+    margin-bottom: 1.5rem;
+  }
+
+  .preset-content :global(li) {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .preset-content :global(ol) {
+    margin-bottom: 1.5rem;
+  }
+
+  .preset-content :global(blockquote) {
+    background: var(--color-gray-50);
+    border-left: 4px solid var(--color-primary);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  }
+
+  .preset-content :global(blockquote p) {
+    margin: 0;
+    color: var(--color-gray-700);
+  }
+
+  @media (max-width: 768px) {
+    .preset-detail {
+      padding: 1rem 0 2rem;
+    }
+
+    .preset-header {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .preset-title {
+      font-size: 2rem;
+    }
+
+    .preset-content {
+      padding: 1.5rem;
+    }
+
+    .download-btn {
+      font-size: 1rem;
+      padding: 0.875rem 1.5rem;
+    }
+  }
+</style>
